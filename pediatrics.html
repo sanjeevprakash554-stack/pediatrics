@@ -1,0 +1,2646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Professional healthcare center providing compassionate care and advanced medicine. Book your appointment today.">
+    <meta name="keywords" content="hospital, healthcare, medical clinic, doctors, appointment booking">
+    <title>MedCare Hospital - Compassionate Care. Advanced Medicine.</title>
+</head>
+<style>
+    /* ============================================
+   CSS Variables - Color Palette & Design Tokens
+   ============================================ */
+:root {
+    /* Primary Colors - Medical Blue (Refined) */
+    --primary-blue: #0056b3;
+    --primary-blue-dark: #004085;
+    --primary-blue-light: #3385d6;
+    --primary-blue-lighter: #e6f2ff;
+
+    /* Secondary Colors - Soft Green (Refined) */
+    --accent-green: #10b981;
+    --accent-green-light: #6ee7b7;
+    --accent-green-dark: #059669;
+    --accent-green-lighter: #d1fae5;
+
+    /* Neutral Colors (Enhanced) */
+    --white: #ffffff;
+    --light-gray: #f8fafc;
+    --medium-gray: #e2e8f0;
+    --dark-gray: #64748b;
+    --text-dark: #0f172a;
+    --text-medium: #334155;
+    --text-light: #94a3b8;
+
+    /* Status Colors */
+    --success: #10b981;
+    --error: #ef4444;
+    --warning: #f59e0b;
+    --info: #3b82f6;
+
+    /* Typography (Premium) */
+    --font-primary: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+    --font-size-base: 16px;
+    --line-height-base: 1.7;
+    --letter-spacing-tight: -0.02em;
+    --letter-spacing-normal: 0;
+    --letter-spacing-wide: 0.02em;
+
+    /* Enhanced Spacing Scale */
+    --spacing-xs: 0.5rem;      /* 8px */
+    --spacing-sm: 1rem;         /* 16px */
+    --spacing-md: 1.5rem;       /* 24px */
+    --spacing-lg: 2.5rem;       /* 40px */
+    --spacing-xl: 4rem;         /* 64px */
+    --spacing-xxl: 6rem;        /* 96px */
+    --spacing-xxxl: 8rem;       /* 128px */
+
+    /* Border Radius (More Refined) */
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+    --radius-xl: 24px;
+    --radius-2xl: 32px;
+    --radius-full: 9999px;
+
+    /* Premium Shadows (Layered) */
+    --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-sm: 0 2px 4px -1px rgba(0, 0, 0, 0.06), 0 1px 2px 0 rgba(0, 0, 0, 0.03);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    --shadow-inner: inset 0 2px 4px 0 rgba(0, 0, 0, 0.06);
+
+    /* Premium Transitions */
+    --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-base: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-slow: 500ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: 600ms cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-blue-dark) 100%);
+    --gradient-accent: linear-gradient(135deg, var(--accent-green) 0%, var(--accent-green-dark) 100%);
+    --gradient-hero: linear-gradient(135deg, rgba(0, 86, 179, 0.95) 0%, rgba(0, 64, 133, 0.98) 100%);
+
+    /* Glassmorphism */
+    --glass-bg: rgba(255, 255, 255, 0.7);
+    --glass-border: rgba(255, 255, 255, 0.18);
+    --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+}
+
+/* ============================================
+   Reset & Base Styles
+   ============================================ */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: var(--font-size-base);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    font-family: var(--font-primary);
+    font-size: var(--font-size-base);
+    line-height: var(--line-height-base);
+    color: var(--text-dark);
+    background-color: var(--white);
+    overflow-x: hidden;
+    text-rendering: optimizeLegibility;
+}
+
+/* Skip to main content link for accessibility */
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: 0;
+    background: var(--primary-blue);
+    color: var(--white);
+    padding: var(--spacing-sm) var(--spacing-md);
+    text-decoration: none;
+    z-index: 10000;
+    font-weight: 600;
+    border-radius: 0 0 var(--radius-md) 0;
+    transition: top var(--transition-base);
+}
+
+.skip-link:focus {
+    top: 0;
+    outline: 3px solid var(--accent-green);
+    outline-offset: 2px;
+}
+
+/* ============================================
+   Typography (Premium)
+   ============================================ */
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: var(--spacing-md);
+    color: var(--text-dark);
+    letter-spacing: var(--letter-spacing-tight);
+}
+
+h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+h2 {
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    font-weight: 700;
+}
+
+h3 {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 600;
+}
+
+h4 {
+    font-size: clamp(1.25rem, 2.5vw, 1.5rem);
+    font-weight: 600;
+}
+
+p {
+    margin-bottom: var(--spacing-md);
+    color: var(--text-medium);
+    font-size: clamp(0.9375rem, 1.5vw, 1.0625rem);
+    line-height: 1.75;
+}
+
+a {
+    text-decoration: none;
+    color: var(--primary-blue);
+    transition: all var(--transition-fast);
+    position: relative;
+}
+
+a:hover {
+    color: var(--primary-blue-dark);
+}
+
+a:focus-visible {
+    outline: 3px solid var(--primary-blue);
+    outline-offset: 3px;
+    border-radius: var(--radius-sm);
+}
+
+/* ============================================
+   Container & Layout
+   ============================================ */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-md);
+}
+
+section {
+    padding: var(--spacing-xxl) 0;
+    position: relative;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: var(--spacing-xxl);
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.section-title {
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    color: var(--text-dark);
+    margin-bottom: var(--spacing-md);
+    position: relative;
+    display: inline-block;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 4px;
+    background: var(--gradient-accent);
+    border-radius: var(--radius-full);
+}
+
+.section-subtitle {
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    color: var(--dark-gray);
+    margin-top: var(--spacing-lg);
+    margin-bottom: 0;
+    font-weight: 400;
+    line-height: 1.6;
+}
+
+/* ============================================
+   Navigation (Premium)
+   ============================================ */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background-color: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: var(--shadow-sm);
+    z-index: 1000;
+    transition: all var(--transition-base);
+    border-bottom: 1px solid transparent;
+}
+
+.navbar.scrolled {
+    box-shadow: var(--shadow-lg);
+    border-bottom-color: var(--medium-gray);
+    background-color: rgba(255, 255, 255, 0.98);
+}
+
+.nav-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--spacing-md) 0;
+}
+
+.logo {
+    display: flex;
+    align-items: baseline;
+    gap: var(--spacing-xs);
+}
+
+.logo h2 {
+    font-size: 1.75rem;
+    color: var(--primary-blue);
+    margin: 0;
+}
+
+.logo span {
+    font-size: 0.875rem;
+    color: var(--dark-gray);
+    font-weight: 400;
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: var(--spacing-lg);
+    align-items: center;
+}
+
+.nav-link {
+    color: var(--text-dark);
+    font-weight: 500;
+    padding: var(--spacing-xs) var(--spacing-sm);
+    position: relative;
+    transition: all var(--transition-fast);
+    border-radius: var(--radius-md);
+    font-size: 0.9375rem;
+    letter-spacing: 0.01em;
+}
+
+.nav-link::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 3px;
+    background: var(--gradient-accent);
+    border-radius: var(--radius-full);
+    transition: width var(--transition-base);
+}
+
+.nav-link:hover {
+    color: var(--primary-blue);
+    background-color: var(--primary-blue-lighter);
+}
+
+.nav-link:hover::before {
+    width: calc(100% - 16px);
+}
+
+.nav-link:focus-visible {
+    outline: 3px solid var(--primary-blue);
+    outline-offset: 2px;
+    background-color: var(--primary-blue-lighter);
+}
+
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: var(--spacing-xs);
+    border-radius: var(--radius-md);
+    transition: background-color var(--transition-fast);
+    position: relative;
+    z-index: 1001;
+}
+
+.menu-toggle:hover {
+    background-color: var(--light-gray);
+}
+
+.menu-toggle:focus-visible {
+    outline: 3px solid var(--primary-blue);
+    outline-offset: 2px;
+}
+
+.menu-toggle span {
+    width: 26px;
+    height: 3px;
+    background-color: var(--text-dark);
+    transition: all var(--transition-base);
+    border-radius: var(--radius-full);
+    transform-origin: center;
+}
+
+.menu-toggle.active span:nth-child(1) {
+    transform: rotate(45deg) translate(6px, 6px);
+}
+
+.menu-toggle.active span:nth-child(2) {
+    opacity: 0;
+    transform: translateX(-10px);
+}
+
+.menu-toggle.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(6px, -6px);
+}
+
+/* ============================================
+   Hero Section (Premium)
+   ============================================ */
+.hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--gradient-hero),
+                url('https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?w=1920&h=1080&fit=crop') center/cover;
+    background-blend-mode: overlay;
+    background-attachment: fixed;
+    color: var(--white);
+    text-align: center;
+    padding-top: 100px;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at 30% 50%, rgba(16, 185, 129, 0.1) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--gradient-hero);
+    opacity: 0.95;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 900px;
+    padding: 0 var(--spacing-md);
+    animation: fadeInUp 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hero-title {
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    color: var(--white);
+    margin-bottom: var(--spacing-lg);
+    font-weight: 800;
+    line-height: 1.1;
+    text-shadow: 0 2px 20px rgba(0, 0, 0, 0.2);
+    letter-spacing: var(--letter-spacing-tight);
+}
+
+.hero-description {
+    font-size: clamp(1.125rem, 2.5vw, 1.375rem);
+    color: rgba(255, 255, 255, 0.95);
+    margin-bottom: var(--spacing-xl);
+    line-height: 1.8;
+    font-weight: 400;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: var(--spacing-md);
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* ============================================
+   Buttons (Premium)
+   ============================================ */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-xs);
+    padding: var(--spacing-md) var(--spacing-xl);
+    border-radius: var(--radius-lg);
+    font-weight: 600;
+    font-size: 1rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all var(--transition-base);
+    border: 2px solid transparent;
+    position: relative;
+    overflow: hidden;
+    letter-spacing: 0.02em;
+    text-transform: none;
+    min-height: 52px;
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.btn:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+.btn-primary {
+    background: var(--white);
+    color: var(--primary-blue);
+    border-color: var(--white);
+    box-shadow: var(--shadow-lg);
+}
+
+.btn-primary:hover {
+    background: var(--light-gray);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-xl);
+}
+
+.btn-primary:focus-visible {
+    outline: 3px solid var(--accent-green);
+    outline-offset: 3px;
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    color: var(--white);
+    border-color: rgba(255, 255, 255, 0.3);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.5);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-xl);
+}
+
+.btn-secondary:focus-visible {
+    outline: 3px solid var(--white);
+    outline-offset: 3px;
+}
+
+.btn-outline {
+    background-color: transparent;
+    color: var(--primary-blue);
+    border-color: var(--primary-blue);
+}
+
+.btn-outline:hover {
+    background-color: var(--primary-blue);
+    color: var(--white);
+}
+
+.btn-emergency {
+    background-color: var(--error);
+    color: var(--white);
+    border-color: var(--error);
+    margin-top: var(--spacing-sm);
+}
+
+.btn-emergency:hover {
+    background-color: #dc2626;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+/* ============================================
+   About Section
+   ============================================ */
+.about {
+    background-color: var(--white);
+}
+
+.about-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-xl);
+    align-items: center;
+    margin-bottom: var(--spacing-xl);
+}
+
+.about-text h3 {
+    color: var(--primary-blue);
+    margin-bottom: var(--spacing-md);
+}
+
+.about-text p {
+    margin-bottom: var(--spacing-md);
+    line-height: 1.8;
+}
+
+.about-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-lg);
+}
+
+.stat-item {
+    text-align: center;
+    padding: var(--spacing-md);
+    background-color: var(--light-gray);
+    border-radius: var(--radius-md);
+    transition: transform var(--transition-base);
+}
+
+.stat-item:hover {
+    transform: translateY(-5px);
+}
+
+.stat-item h4 {
+    font-size: 2rem;
+    color: var(--primary-blue);
+    margin-bottom: var(--spacing-xs);
+}
+
+.stat-item p {
+    font-size: 0.875rem;
+    color: var(--dark-gray);
+    margin: 0;
+}
+
+.about-image {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+}
+
+.about-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform var(--transition-slow);
+}
+
+.about-image:hover img {
+    transform: scale(1.05);
+}
+
+.values {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--spacing-lg);
+    margin-top: var(--spacing-xl);
+}
+
+.value-card {
+    text-align: center;
+    padding: var(--spacing-lg);
+    background-color: var(--light-gray);
+    border-radius: var(--radius-lg);
+    transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.value-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
+}
+
+.value-icon {
+    font-size: 3rem;
+    margin-bottom: var(--spacing-sm);
+}
+
+.value-card h4 {
+    color: var(--primary-blue);
+    margin-bottom: var(--spacing-sm);
+}
+
+.value-card p {
+    margin: 0;
+    line-height: 1.7;
+}
+
+/* ============================================
+   Services Section
+   ============================================ */
+.services {
+    background-color: var(--light-gray);
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--spacing-lg);
+}
+
+.service-card {
+    background-color: var(--white);
+    padding: var(--spacing-xl);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-sm);
+    transition: all var(--transition-base);
+    border: 1px solid var(--medium-gray);
+    position: relative;
+    overflow: hidden;
+}
+
+.service-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: var(--gradient-accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--transition-base);
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-xl);
+    border-color: var(--primary-blue-light);
+}
+
+.service-card:hover::before {
+    transform: scaleX(1);
+}
+
+.service-icon {
+    font-size: 3rem;
+    margin-bottom: var(--spacing-sm);
+}
+
+.service-card h3 {
+    color: var(--primary-blue);
+    margin-bottom: var(--spacing-sm);
+}
+
+.service-card > p {
+    margin-bottom: var(--spacing-md);
+    line-height: 1.7;
+}
+
+.service-list {
+    list-style: none;
+    padding: 0;
+}
+
+.service-list li {
+    padding: var(--spacing-xs) 0;
+    padding-left: var(--spacing-md);
+    position: relative;
+    color: var(--dark-gray);
+}
+
+.service-list li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--accent-green);
+    font-weight: bold;
+}
+
+/* ============================================
+   Doctors Section
+   ============================================ */
+.doctors {
+    background-color: var(--white);
+}
+
+.doctors-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--spacing-lg);
+}
+
+.doctor-card {
+    background-color: var(--white);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+    transition: all var(--transition-base);
+    border: 1px solid var(--medium-gray);
+    position: relative;
+}
+
+.doctor-card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--gradient-primary);
+    opacity: 0;
+    transition: opacity var(--transition-base);
+    pointer-events: none;
+}
+
+.doctor-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: var(--shadow-2xl);
+    border-color: var(--primary-blue-light);
+}
+
+.doctor-card:hover::after {
+    opacity: 0.05;
+}
+
+.doctor-image {
+    width: 100%;
+    height: 300px;
+    overflow: hidden;
+    background-color: var(--light-gray);
+}
+
+.doctor-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--transition-slow);
+}
+
+.doctor-card:hover .doctor-image img {
+    transform: scale(1.1);
+}
+
+.doctor-info {
+    padding: var(--spacing-lg);
+    text-align: center;
+}
+
+.doctor-info h3 {
+    color: var(--text-dark);
+    margin-bottom: var(--spacing-xs);
+}
+
+.doctor-specialty {
+    color: var(--primary-blue);
+    font-weight: 600;
+    margin-bottom: var(--spacing-xs);
+}
+
+.doctor-experience,
+.doctor-certifications,
+.doctor-availability {
+    font-size: 0.875rem;
+    color: var(--dark-gray);
+    margin-bottom: var(--spacing-xs);
+}
+
+.doctor-availability {
+    color: var(--accent-green);
+    font-weight: 500;
+}
+
+/* ============================================
+   Appointment Section
+   ============================================ */
+.appointment {
+    background: linear-gradient(135deg, var(--light-gray) 0%, var(--white) 100%);
+}
+
+.appointment-form {
+    max-width: 800px;
+    margin: 0 auto;
+    background-color: var(--white);
+    padding: var(--spacing-xl);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-lg);
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-md);
+}
+
+.form-row-inline {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-md);
+}
+
+.form-group {
+    margin-bottom: var(--spacing-md);
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: var(--spacing-xs);
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: var(--spacing-md);
+    border: 2px solid var(--medium-gray);
+    border-radius: var(--radius-lg);
+    font-family: var(--font-primary);
+    font-size: 1rem;
+    transition: all var(--transition-base);
+    background-color: var(--white);
+    color: var(--text-dark);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 0 4px var(--primary-blue-lighter);
+    transform: translateY(-1px);
+}
+
+.form-group input:hover:not(:focus),
+.form-group select:hover:not(:focus),
+.form-group textarea:hover:not(:focus) {
+    border-color: var(--primary-blue-light);
+}
+
+.form-group input.error,
+.form-group select.error,
+.form-group textarea.error {
+    border-color: var(--error);
+}
+
+.error-message {
+    display: block;
+    color: var(--error);
+    font-size: 0.875rem;
+    margin-top: var(--spacing-xs);
+    min-height: 20px;
+}
+
+.btn-submit {
+    width: 100%;
+    margin-top: var(--spacing-md);
+    padding: var(--spacing-md);
+    font-size: 1.125rem;
+}
+
+.form-success {
+    margin-top: var(--spacing-md);
+    padding: var(--spacing-md);
+    background-color: #d1fae5;
+    border: 2px solid var(--success);
+    border-radius: var(--radius-md);
+    color: var(--success);
+    text-align: center;
+    font-weight: 600;
+}
+
+/* ============================================
+   Why Choose Us Section
+   ============================================ */
+.why-choose {
+    background-color: var(--white);
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--spacing-lg);
+}
+
+.feature-card {
+    text-align: center;
+    padding: var(--spacing-lg);
+    background-color: var(--light-gray);
+    border-radius: var(--radius-lg);
+    transition: all var(--transition-base);
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
+    background-color: var(--white);
+}
+
+.feature-icon {
+    font-size: 3.5rem;
+    margin-bottom: var(--spacing-md);
+}
+
+.feature-card h3 {
+    color: var(--primary-blue);
+    margin-bottom: var(--spacing-sm);
+}
+
+.feature-card p {
+    margin: 0;
+    line-height: 1.7;
+}
+
+/* ============================================
+   Facilities Section
+   ============================================ */
+.facilities {
+    background-color: var(--light-gray);
+}
+
+.facilities-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--spacing-lg);
+}
+
+.facility-card {
+    background-color: var(--white);
+    padding: var(--spacing-lg);
+    border-radius: var(--radius-lg);
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+    transition: all var(--transition-base);
+}
+
+.facility-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+}
+
+.facility-icon {
+    font-size: 3rem;
+    margin-bottom: var(--spacing-sm);
+}
+
+.facility-card h3 {
+    color: var(--primary-blue);
+    margin-bottom: var(--spacing-sm);
+}
+
+.facility-card p {
+    margin: 0;
+    line-height: 1.7;
+}
+
+/* ============================================
+   Testimonials Section
+   ============================================ */
+.testimonials {
+    background-color: var(--white);
+}
+
+.testimonials-slider {
+    position: relative;
+    max-width: 900px;
+    margin: 0 auto var(--spacing-lg);
+    min-height: 250px;
+}
+
+.testimonial-card {
+    display: none;
+    background-color: var(--light-gray);
+    padding: var(--spacing-xl);
+    border-radius: var(--radius-lg);
+    text-align: center;
+    box-shadow: var(--shadow-md);
+    animation: fadeIn 0.5s ease;
+}
+
+.testimonial-card.active {
+    display: block;
+}
+
+.testimonial-rating {
+    font-size: 1.5rem;
+    color: #fbbf24;
+    margin-bottom: var(--spacing-md);
+}
+
+.testimonial-text {
+    font-size: 1.125rem;
+    font-style: italic;
+    color: var(--text-dark);
+    line-height: 1.8;
+    margin-bottom: var(--spacing-lg);
+}
+
+.testimonial-author strong {
+    display: block;
+    color: var(--text-dark);
+    font-size: 1.125rem;
+    margin-bottom: var(--spacing-xs);
+}
+
+.testimonial-author span {
+    color: var(--dark-gray);
+    font-size: 0.875rem;
+}
+
+.testimonial-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: var(--spacing-md);
+}
+
+.testimonial-btn {
+    background-color: var(--primary-blue);
+    color: var(--white);
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: all var(--transition-base);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.testimonial-btn:hover {
+    background-color: var(--primary-blue-dark);
+    transform: scale(1.1);
+}
+
+.testimonial-dots {
+    display: flex;
+    gap: var(--spacing-xs);
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: var(--medium-gray);
+    cursor: pointer;
+    transition: all var(--transition-base);
+    border: 2px solid transparent;
+    padding: 0;
+    margin: 0;
+}
+
+.dot:hover {
+    background-color: var(--primary-blue-light);
+    transform: scale(1.3);
+}
+
+.dot.active {
+    background-color: var(--primary-blue);
+    transform: scale(1.4);
+    border-color: var(--primary-blue-dark);
+}
+
+.dot:focus-visible {
+    outline: 3px solid var(--primary-blue);
+    outline-offset: 3px;
+}
+
+/* ============================================
+   Health Packages Section
+   ============================================ */
+.packages {
+    background-color: var(--light-gray);
+}
+
+.packages-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--spacing-lg);
+}
+
+.package-card {
+    background-color: var(--white);
+    padding: var(--spacing-xl);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    text-align: center;
+    position: relative;
+    transition: all var(--transition-base);
+}
+
+.package-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-xl);
+}
+
+.package-card.featured {
+    border: 3px solid var(--primary-blue);
+    transform: scale(1.05);
+}
+
+.package-card.featured:hover {
+    transform: scale(1.05) translateY(-8px);
+}
+
+.package-badge {
+    position: absolute;
+    top: -15px;
+    right: 20px;
+    background-color: var(--accent-green);
+    color: var(--white);
+    padding: var(--spacing-xs) var(--spacing-md);
+    border-radius: var(--radius-md);
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.package-card h3 {
+    color: var(--primary-blue);
+    margin-bottom: var(--spacing-md);
+}
+
+.package-price {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: var(--spacing-lg);
+}
+
+.package-features {
+    list-style: none;
+    text-align: left;
+    margin-bottom: var(--spacing-lg);
+}
+
+.package-features li {
+    padding: var(--spacing-sm) 0;
+    padding-left: var(--spacing-lg);
+    position: relative;
+    color: var(--dark-gray);
+}
+
+.package-features li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--accent-green);
+    font-weight: bold;
+    font-size: 1.125rem;
+}
+
+/* ============================================
+   Contact Section
+   ============================================ */
+.contact {
+    background-color: var(--white);
+}
+
+.contact-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-xl);
+}
+
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+}
+
+.contact-item {
+    display: flex;
+    gap: var(--spacing-md);
+    align-items: flex-start;
+}
+
+.contact-icon {
+    font-size: 2rem;
+    flex-shrink: 0;
+}
+
+.contact-item h3 {
+    color: var(--primary-blue);
+    margin-bottom: var(--spacing-xs);
+    font-size: 1.25rem;
+}
+
+.contact-item p {
+    margin: 0;
+    line-height: 1.8;
+}
+
+.contact-item a {
+    color: var(--primary-blue);
+    transition: color var(--transition-fast);
+}
+
+.contact-item a:hover {
+    color: var(--primary-blue-dark);
+    text-decoration: underline;
+}
+
+.contact-item a.emergency {
+    color: var(--error);
+    font-weight: 600;
+}
+
+.contact-item.emergency-highlight {
+    background-color: #fee2e2;
+    padding: var(--spacing-lg);
+    border-radius: var(--radius-lg);
+    border-left: 4px solid var(--error);
+}
+
+.contact-map {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+}
+
+.map-placeholder {
+    width: 100%;
+    height: 100%;
+    min-height: 400px;
+    background: linear-gradient(135deg, var(--light-gray) 0%, var(--medium-gray) 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--dark-gray);
+    font-size: 1.5rem;
+}
+
+.map-note {
+    font-size: 1rem;
+    margin-top: var(--spacing-sm);
+}
+
+/* ============================================
+   Footer
+   ============================================ */
+.footer {
+    background-color: var(--text-dark);
+    color: var(--white);
+    padding: var(--spacing-xxl) 0 var(--spacing-lg);
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--spacing-xl);
+    margin-bottom: var(--spacing-xl);
+}
+
+.footer-section h3,
+.footer-section h4 {
+    color: var(--white);
+    margin-bottom: var(--spacing-md);
+}
+
+.footer-logo {
+    display: flex;
+    align-items: baseline;
+    gap: var(--spacing-xs);
+    margin-bottom: var(--spacing-sm);
+}
+
+.footer-logo h3 {
+    font-size: 1.75rem;
+    color: var(--white);
+    margin: 0;
+}
+
+.footer-logo span {
+    font-size: 0.875rem;
+    color: var(--text-light);
+    font-weight: 400;
+}
+
+.footer-tagline {
+    color: var(--accent-green);
+    font-weight: 600;
+    margin-bottom: var(--spacing-sm);
+}
+
+.footer-section p {
+    color: var(--text-light);
+    line-height: 1.7;
+}
+
+.footer-links {
+    list-style: none;
+}
+
+.footer-links li {
+    margin-bottom: var(--spacing-xs);
+}
+
+.footer-links a {
+    color: var(--text-light);
+    transition: color var(--transition-fast);
+}
+
+.footer-links a:hover {
+    color: var(--white);
+    padding-left: var(--spacing-xs);
+}
+
+.social-links {
+    display: flex;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-md);
+}
+
+.social-icon {
+    font-size: 1.5rem;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    transition: all var(--transition-base);
+}
+
+.social-icon:hover {
+    background-color: var(--primary-blue);
+    transform: translateY(-3px);
+}
+
+.footer-contact p {
+    margin-bottom: var(--spacing-xs);
+    color: var(--text-light);
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: var(--spacing-lg);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-bottom p {
+    color: var(--text-light);
+    margin: 0;
+}
+
+.footer-bottom a {
+    color: var(--text-light);
+    transition: color var(--transition-fast);
+}
+
+.footer-bottom a:hover {
+    color: var(--white);
+}
+
+/* ============================================
+   Animations
+   ============================================ */
+/* ============================================
+   Premium Animations
+   ============================================ */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.7;
+    }
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -1000px 0;
+    }
+    100% {
+        background-position: 1000px 0;
+    }
+}
+
+/* Smooth entrance animations */
+.fade-in {
+    animation: fadeIn 0.6s ease-out;
+}
+
+.fade-in-up {
+    animation: fadeInUp 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.slide-in-left {
+    animation: slideInLeft 0.6s ease-out;
+}
+
+.slide-in-right {
+    animation: slideInRight 0.6s ease-out;
+}
+
+.scale-in {
+    animation: scaleIn 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes fadeOut {
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
+    }
+}
+
+/* Button Ripple Effect */
+.btn {
+    position: relative;
+    overflow: hidden;
+}
+
+.btn .ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.6);
+    transform: scale(0);
+    animation: ripple-animation 0.6s ease-out;
+    pointer-events: none;
+}
+
+@keyframes ripple-animation {
+    to {
+        transform: scale(4);
+        opacity: 0;
+    }
+}
+
+/* Form Focus Enhancement */
+.form-group.focused label {
+    color: var(--primary-blue);
+    transform: translateY(-2px);
+    transition: all var(--transition-fast);
+}
+
+.form-group.has-value label {
+    color: var(--text-dark);
+    font-weight: 600;
+}
+
+/* ============================================
+   Responsive Design - Tablet
+   ============================================ */
+@media (max-width: 968px) {
+    :root {
+        --spacing-xl: 2rem;
+        --spacing-xxl: 3rem;
+    }
+
+    .section-title {
+        font-size: 2rem;
+    }
+
+    .hero-title {
+        font-size: 2.5rem;
+    }
+
+    .about-content {
+        grid-template-columns: 1fr;
+    }
+
+    .about-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .values {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-content {
+        grid-template-columns: 1fr;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .form-row-inline {
+        grid-template-columns: 1fr;
+    }
+
+    .package-card.featured {
+        transform: scale(1);
+    }
+
+    .package-card.featured:hover {
+        transform: translateY(-8px);
+    }
+}
+
+/* ============================================
+   Responsive Design - Mobile
+   ============================================ */
+@media (max-width: 768px) {
+    .menu-toggle {
+        display: flex;
+    }
+
+    .nav-menu {
+        position: fixed;
+        top: 70px;
+        left: -100%;
+        flex-direction: column;
+        background-color: var(--white);
+        width: 100%;
+        text-align: center;
+        transition: left var(--transition-base);
+        box-shadow: var(--shadow-lg);
+        padding: var(--spacing-lg) 0;
+        gap: var(--spacing-md);
+    }
+
+    .nav-menu.active {
+        left: 0;
+    }
+
+    .hero-title {
+        font-size: 2rem;
+    }
+
+    .hero-description {
+        font-size: 1rem;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+    }
+
+    .btn {
+        width: 100%;
+    }
+
+    .section-title {
+        font-size: 1.75rem;
+    }
+
+    .about-stats {
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--spacing-sm);
+    }
+
+    .stat-item h4 {
+        font-size: 1.5rem;
+    }
+
+    .services-grid,
+    .doctors-grid,
+    .features-grid,
+    .facilities-grid,
+    .packages-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .appointment-form {
+        padding: var(--spacing-lg);
+    }
+
+    .testimonial-card {
+        padding: var(--spacing-lg);
+    }
+
+    .testimonial-text {
+        font-size: 1rem;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .social-links {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-title {
+        font-size: 1.75rem;
+    }
+
+    .about-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .package-price {
+        font-size: 2rem;
+    }
+}
+
+/* ============================================
+   Accessibility Improvements
+   ============================================ */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .hero {
+        background-attachment: scroll;
+    }
+}
+
+/* Screen reader only content */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}
+
+.sr-only-focusable:focus {
+    position: static;
+    width: auto;
+    height: auto;
+    padding: inherit;
+    margin: inherit;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+}
+
+/* Enhanced Focus styles for keyboard navigation */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid var(--primary-blue);
+    outline-offset: 3px;
+    border-radius: var(--radius-sm);
+}
+
+/* Remove default focus for mouse users */
+button:focus:not(:focus-visible),
+a:focus:not(:focus-visible) {
+    outline: none;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+    :root {
+        --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.3);
+        --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .btn {
+        border-width: 3px;
+    }
+}
+
+/* Skip to main content link for screen readers */
+.skip-link {
+    position: absolute;
+    top: -40px;
+    left: 0;
+    background: var(--primary-blue);
+    color: var(--white);
+    padding: var(--spacing-sm);
+    text-decoration: none;
+    z-index: 100;
+}
+
+.skip-link:focus {
+    top: 0;
+}
+
+    body {
+  font-family: Arial, sans-serif;
+}
+
+.chat-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  font-size: 22px;
+  padding: 12px;
+  border-radius: 50%;
+  border: none;
+  background: #2a7fff;
+  color: white;
+  cursor: pointer;
+}
+
+.chat-box {
+  width: 300px;
+  position: fixed;
+  bottom: 80px;
+  right: 20px;
+  background: #fff;
+  border-radius: 10px;
+  display: none;
+  box-shadow: 0 0 15px rgba(0,0,0,0.2);
+}
+
+.chat-header {
+  background: #2a7fff;
+  color: white;
+  padding: 10px;
+  font-weight: bold;
+  display: flex;
+  justify-content: space-between;
+}
+
+.chat-body {
+  height: 250px;
+  padding: 10px;
+  overflow-y: auto;
+}
+
+.chat-body .bot {
+  background: #f1f1f1;
+  padding: 8px;
+  margin-bottom: 8px;
+  border-radius: 8px;
+}
+
+.chat-body .user {
+  background: #2a7fff;
+  color: white;
+  padding: 8px;
+  margin-bottom: 8px;
+  border-radius: 8px;
+  text-align: right;
+}
+
+.chat-input {
+  display: flex;
+  padding: 10px;
+}
+
+.chat-input input {
+  flex: 1;
+  padding: 6px;
+}
+
+.chat-input button {
+  background: #2a7fff;
+  color: white;
+  border: none;
+  padding: 6px 10px;
+}
+</style>
+<body>
+    <!-- Skip to main content link for accessibility -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <h2>MedCare</h2>
+                    <span>Hospital</span>
+                </div>
+                <ul class="nav-menu" id="navMenu" role="menubar">
+                    <li role="none"><a href="#home" class="nav-link" role="menuitem" aria-label="Go to home section">Home</a></li>
+                    <li role="none"><a href="#about" class="nav-link" role="menuitem" aria-label="Go to about section">About</a></li>
+                    <li role="none"><a href="#services" class="nav-link" role="menuitem" aria-label="Go to services section">Services</a></li>
+                    <li role="none"><a href="#doctors" class="nav-link" role="menuitem" aria-label="Go to doctors section">Doctors</a></li>
+                    <li role="none"><a href="#appointment" class="nav-link" role="menuitem" aria-label="Go to appointment section">Appointment</a></li>
+                    <li role="none"><a href="#contact" class="nav-link" role="menuitem" aria-label="Go to contact section">Contact</a></li>
+                </ul>
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navMenu">
+                    <span aria-hidden="true"></span>
+                    <span aria-hidden="true"></span>
+                    <span aria-hidden="true"></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero" role="banner">
+        <div class="hero-overlay"></div>
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Compassionate Care. Advanced Medicine.</h1>
+                <p class="hero-description">Your trusted healthcare partner providing world-class medical services with a patient-first approach. Experience excellence in healthcare.</p>
+                <div class="hero-buttons">
+                    <a href="#appointment" class="btn btn-primary">Book Appointment</a>
+                    <a href="#services" class="btn btn-secondary">View Services</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main id="main-content">
+
+    <!-- About Us Section -->
+    <section id="about" class="about" aria-labelledby="about-heading">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" id="about-heading">About Us</h2>
+                <p class="section-subtitle">Your Health is Our Priority</p>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Welcome to MedCare Hospital</h3>
+                    <p>For over 25 years, MedCare Hospital has been at the forefront of providing exceptional healthcare services. We combine cutting-edge medical technology with compassionate care to ensure the best outcomes for our patients.</p>
+                    <p>Our mission is to deliver accessible, affordable, and high-quality healthcare to every patient who walks through our doors. We believe in treating not just the illness, but the whole person with dignity and respect.</p>
+                    <div class="about-stats">
+                        <div class="stat-item">
+                            <h4>25+</h4>
+                            <p>Years of Experience</p>
+                        </div>
+                        <div class="stat-item">
+                            <h4>50+</h4>
+                            <p>Expert Doctors</p>
+                        </div>
+                        <div class="stat-item">
+                            <h4>100K+</h4>
+                            <p>Happy Patients</p>
+                        </div>
+                        <div class="stat-item">
+                            <h4>12+</h4>
+                            <p>Medical Departments</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=800&h=600&fit=crop" alt="Modern hospital facility">
+                </div>
+            </div>
+            <div class="values">
+                <div class="value-card">
+                    <div class="value-icon">🎯</div>
+                    <h4>Our Mission</h4>
+                    <p>To provide exceptional healthcare services that improve the quality of life for our patients and their families.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">👁️</div>
+                    <h4>Our Vision</h4>
+                    <p>To be the most trusted healthcare institution known for excellence, innovation, and compassionate care.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">💎</div>
+                    <h4>Our Values</h4>
+                    <p>Compassion, Excellence, Integrity, Innovation, and Patient-Centered Care guide everything we do.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services" aria-labelledby="services-heading">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" id="services-heading">Our Medical Services</h2>
+                <p class="section-subtitle">Comprehensive Healthcare Solutions</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">🩺</div>
+                    <h3>General Medicine</h3>
+                    <p>Comprehensive primary care services for all ages, including preventive care, health screenings, and treatment of common illnesses.</p>
+                    <ul class="service-list">
+                        <li>Health Checkups</li>
+                        <li>Chronic Disease Management</li>
+                        <li>Preventive Care</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">❤️</div>
+                    <h3>Cardiology</h3>
+                    <p>Advanced cardiac care including diagnosis, treatment, and prevention of heart diseases with state-of-the-art equipment.</p>
+                    <ul class="service-list">
+                        <li>ECG & Stress Tests</li>
+                        <li>Cardiac Catheterization</li>
+                        <li>Heart Surgery</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🧠</div>
+                    <h3>Neurology</h3>
+                    <p>Expert neurological care for disorders of the brain, spinal cord, and nervous system with advanced diagnostic tools.</p>
+                    <ul class="service-list">
+                        <li>Brain & Spine Surgery</li>
+                        <li>Epilepsy Treatment</li>
+                        <li>Stroke Management</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🦴</div>
+                    <h3>Orthopedics</h3>
+                    <p>Comprehensive bone, joint, and muscle care including sports medicine, joint replacement, and trauma surgery.</p>
+                    <ul class="service-list">
+                        <li>Joint Replacement</li>
+                        <li>Sports Medicine</li>
+                        <li>Spine Surgery</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">👶</div>
+                    <h3>Pediatrics</h3>
+                    <p>Specialized healthcare for infants, children, and adolescents in a child-friendly environment with expert pediatricians.</p>
+                    <ul class="service-list">
+                        <li>Child Health Checkups</li>
+                        <li>Vaccination</li>
+                        <li>Growth Monitoring</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">👩</div>
+                    <h3>Gynecology</h3>
+                    <p>Comprehensive women's health services including obstetrics, gynecological care, and reproductive health.</p>
+                    <ul class="service-list">
+                        <li>Prenatal Care</li>
+                        <li>Gynecological Surgery</li>
+                        <li>Menopause Management</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">✨</div>
+                    <h3>Dermatology</h3>
+                    <p>Expert skin, hair, and nail care including cosmetic dermatology, skin cancer screening, and treatment of skin disorders.</p>
+                    <ul class="service-list">
+                        <li>Skin Cancer Screening</li>
+                        <li>Acne Treatment</li>
+                        <li>Cosmetic Procedures</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🦷</div>
+                    <h3>Dental Care</h3>
+                    <p>Complete dental services including preventive care, cosmetic dentistry, oral surgery, and orthodontics.</p>
+                    <ul class="service-list">
+                        <li>Teeth Cleaning</li>
+                        <li>Root Canal Treatment</li>
+                        <li>Dental Implants</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">👂</div>
+                    <h3>ENT</h3>
+                    <p>Ear, nose, and throat specialists providing treatment for hearing, breathing, and swallowing disorders.</p>
+                    <ul class="service-list">
+                        <li>Hearing Tests</li>
+                        <li>Sinus Treatment</li>
+                        <li>Throat Surgery</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🧘</div>
+                    <h3>Mental Health</h3>
+                    <p>Compassionate mental health services including counseling, therapy, and psychiatric care in a supportive environment.</p>
+                    <ul class="service-list">
+                        <li>Counseling & Therapy</li>
+                        <li>Psychiatric Evaluation</li>
+                        <li>Stress Management</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🚑</div>
+                    <h3>Emergency & Trauma Care</h3>
+                    <p>24/7 emergency services with rapid response teams, trauma care, and critical care units for life-threatening conditions.</p>
+                    <ul class="service-list">
+                        <li>24/7 Emergency Services</li>
+                        <li>Trauma Surgery</li>
+                        <li>Critical Care</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🔬</div>
+                    <h3>Diagnostic Services</h3>
+                    <p>Advanced diagnostic imaging and laboratory services including X-Ray, MRI, CT Scan, and comprehensive lab tests.</p>
+                    <ul class="service-list">
+                        <li>X-Ray & MRI</li>
+                        <li>CT Scan & Ultrasound</li>
+                        <li>Laboratory Tests</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Doctors Section -->
+    <section id="doctors" class="doctors">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Our Expert Doctors</h2>
+                <p class="section-subtitle">Meet Our Medical Specialists</p>
+            </div>
+            <div class="doctors-grid">
+                <div class="doctor-card">
+                    <div class="doctor-image">
+                        <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=400&h=400&fit=crop" alt="Dr. Sarah Johnson">
+                    </div>
+                    <div class="doctor-info">
+                        <h3>Dr. Sarah Johnson</h3>
+                        <p class="doctor-specialty">Cardiologist</p>
+                        <p class="doctor-experience">15+ Years Experience</p>
+                        <p class="doctor-certifications">MD, FACC, Board Certified</p>
+                        <p class="doctor-availability">Mon-Fri: 9 AM - 5 PM</p>
+                    </div>
+                </div>
+                <div class="doctor-card">
+                    <div class="doctor-image">
+                        <img src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?w=400&h=400&fit=crop" alt="Dr. Michael Chen">
+                    </div>
+                    <div class="doctor-info">
+                        <h3>Dr. Michael Chen</h3>
+                        <p class="doctor-specialty">Neurologist</p>
+                        <p class="doctor-experience">20+ Years Experience</p>
+                        <p class="doctor-certifications">MD, PhD, Board Certified</p>
+                        <p class="doctor-availability">Mon-Sat: 10 AM - 6 PM</p>
+                    </div>
+                </div>
+                <div class="doctor-card">
+                    <div class="doctor-image">
+                        <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=400&h=400&fit=crop" alt="Dr. Emily Rodriguez">
+                    </div>
+                    <div class="doctor-info">
+                        <h3>Dr. Emily Rodriguez</h3>
+                        <p class="doctor-specialty">Pediatrician</p>
+                        <p class="doctor-experience">12+ Years Experience</p>
+                        <p class="doctor-certifications">MD, FAAP, Board Certified</p>
+                        <p class="doctor-availability">Mon-Fri: 8 AM - 4 PM</p>
+                    </div>
+                </div>
+                <div class="doctor-card">
+                    <div class="doctor-image">
+                        <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=400&h=400&fit=crop" alt="Dr. James Wilson">
+                    </div>
+                    <div class="doctor-info">
+                        <h3>Dr. James Wilson</h3>
+                        <p class="doctor-specialty">Orthopedic Surgeon</p>
+                        <p class="doctor-experience">18+ Years Experience</p>
+                        <p class="doctor-certifications">MD, FACS, Board Certified</p>
+                        <p class="doctor-availability">Tue-Sat: 9 AM - 5 PM</p>
+                    </div>
+                </div>
+                <div class="doctor-card">
+                    <div class="doctor-image">
+                        <img src="https://images.unsplash.com/photo-1594824476966-48c8b964273f?w=400&h=400&fit=crop" alt="Dr. Lisa Anderson">
+                    </div>
+                    <div class="doctor-info">
+                        <h3>Dr. Lisa Anderson</h3>
+                        <p class="doctor-specialty">Gynecologist</p>
+                        <p class="doctor-experience">14+ Years Experience</p>
+                        <p class="doctor-certifications">MD, FACOG, Board Certified</p>
+                        <p class="doctor-availability">Mon-Fri: 9 AM - 5 PM</p>
+                    </div>
+                </div>
+                <div class="doctor-card">
+                    <div class="doctor-image">
+                        <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?w=400&h=400&fit=crop" alt="Dr. Robert Taylor">
+                    </div>
+                    <div class="doctor-info">
+                        <h3>Dr. Robert Taylor</h3>
+                        <p class="doctor-specialty">General Medicine</p>
+                        <p class="doctor-experience">25+ Years Experience</p>
+                        <p class="doctor-certifications">MD, Board Certified</p>
+                        <p class="doctor-availability">Mon-Sat: 8 AM - 6 PM</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Appointment Section -->
+    <section id="appointment" class="appointment" aria-labelledby="appointment-heading">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" id="appointment-heading">Book an Appointment</h2>
+                <p class="section-subtitle">Schedule Your Visit Today</p>
+            </div>
+            <form class="appointment-form" id="appointmentForm" aria-label="Appointment booking form" novalidate>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name">Full Name *</label>
+                        <input type="text" id="name" name="name" required aria-required="true" aria-describedby="nameError" autocomplete="name">
+                        <span class="error-message" id="nameError" role="alert" aria-live="polite"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number *</label>
+                        <input type="tel" id="phone" name="phone" required aria-required="true" aria-describedby="phoneError" autocomplete="tel">
+                        <span class="error-message" id="phoneError" role="alert" aria-live="polite"></span>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email" required aria-required="true" aria-describedby="emailError" autocomplete="email">
+                        <span class="error-message" id="emailError" role="alert" aria-live="polite"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="department">Department *</label>
+                        <select id="department" name="department" required aria-required="true" aria-describedby="departmentError">
+                            <option value="">Select Department</option>
+                            <option value="general">General Medicine</option>
+                            <option value="cardiology">Cardiology</option>
+                            <option value="neurology">Neurology</option>
+                            <option value="orthopedics">Orthopedics</option>
+                            <option value="pediatrics">Pediatrics</option>
+                            <option value="gynecology">Gynecology</option>
+                            <option value="dermatology">Dermatology</option>
+                            <option value="dental">Dental Care</option>
+                            <option value="ent">ENT</option>
+                            <option value="mental-health">Mental Health</option>
+                            <option value="emergency">Emergency Care</option>
+                            <option value="diagnostic">Diagnostic Services</option>
+                        </select>
+                        <span class="error-message" id="departmentError" role="alert" aria-live="polite"></span>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="doctor">Preferred Doctor</label>
+                        <select id="doctor" name="doctor" aria-label="Select preferred doctor (optional)">
+                            <option value="">Select Doctor (Optional)</option>
+                            <option value="sarah-johnson">Dr. Sarah Johnson - Cardiologist</option>
+                            <option value="michael-chen">Dr. Michael Chen - Neurologist</option>
+                            <option value="emily-rodriguez">Dr. Emily Rodriguez - Pediatrician</option>
+                            <option value="james-wilson">Dr. James Wilson - Orthopedic Surgeon</option>
+                            <option value="lisa-anderson">Dr. Lisa Anderson - Gynecologist</option>
+                            <option value="robert-taylor">Dr. Robert Taylor - General Medicine</option>
+                        </select>
+                    </div>
+                    <div class="form-row-inline">
+                        <div class="form-group">
+                            <label for="date">Preferred Date *</label>
+                            <input type="date" id="date" name="date" required aria-required="true" aria-describedby="dateError" autocomplete="off">
+                            <span class="error-message" id="dateError" role="alert" aria-live="polite"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="time">Preferred Time *</label>
+                            <input type="time" id="time" name="time" required aria-required="true" aria-describedby="timeError" autocomplete="off">
+                            <span class="error-message" id="timeError" role="alert" aria-live="polite"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="message">Message (Optional)</label>
+                    <textarea id="message" name="message" rows="4" placeholder="Tell us about your symptoms or any special requirements..." aria-label="Additional message"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-submit" aria-label="Submit appointment form">Book Appointment</button>
+                <div class="form-success" id="formSuccess" role="alert" aria-live="polite" style="display: none;">
+                    <p>✅ Thank you! Your appointment request has been submitted. We'll contact you shortly to confirm.</p>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section id="why-choose" class="why-choose">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Why Choose Us</h2>
+                <p class="section-subtitle">Excellence in Healthcare</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">👨‍⚕️</div>
+                    <h3>Experienced Doctors</h3>
+                    <p>Our team consists of highly qualified and experienced medical professionals dedicated to your health.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🏥</div>
+                    <h3>Modern Equipment</h3>
+                    <p>State-of-the-art medical technology and equipment ensure accurate diagnosis and effective treatment.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🚨</div>
+                    <h3>24/7 Emergency Care</h3>
+                    <p>Round-the-clock emergency services with rapid response teams ready to handle critical situations.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💰</div>
+                    <h3>Affordable Treatment</h3>
+                    <p>Quality healthcare at reasonable prices with transparent billing and flexible payment options.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🛡️</div>
+                    <h3>Patient Safety & Hygiene</h3>
+                    <p>Strict adherence to safety protocols and highest standards of hygiene and infection control.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📋</div>
+                    <h3>Insurance Support</h3>
+                    <p>We accept most major insurance plans and assist with claim processing for your convenience.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Facilities Section -->
+    <section id="facilities" class="facilities">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Our Facilities</h2>
+                <p class="section-subtitle">World-Class Infrastructure</p>
+            </div>
+            <div class="facilities-grid">
+                <div class="facility-card">
+                    <div class="facility-icon">🏥</div>
+                    <h3>ICU</h3>
+                    <p>Intensive Care Unit with advanced life support systems and round-the-clock monitoring.</p>
+                </div>
+                <div class="facility-card">
+                    <div class="facility-icon">⚕️</div>
+                    <h3>Operation Theaters</h3>
+                    <p>Modern surgical suites equipped with advanced technology for complex procedures.</p>
+                </div>
+                <div class="facility-card">
+                    <div class="facility-icon">💊</div>
+                    <h3>Pharmacy</h3>
+                    <p>In-house pharmacy with a wide range of medications available 24/7.</p>
+                </div>
+                <div class="facility-card">
+                    <div class="facility-icon">🚑</div>
+                    <h3>Ambulance</h3>
+                    <p>Fleet of well-equipped ambulances with trained paramedics for emergency transport.</p>
+                </div>
+                <div class="facility-card">
+                    <div class="facility-icon">🔬</div>
+                    <h3>Diagnostic Lab</h3>
+                    <p>Fully equipped laboratory with advanced testing capabilities and quick results.</p>
+                </div>
+                <div class="facility-card">
+                    <div class="facility-icon">🛏️</div>
+                    <h3>Patient Rooms</h3>
+                    <p>Comfortable, well-maintained patient rooms with modern amenities and care.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Patient Testimonials</h2>
+                <p class="section-subtitle">What Our Patients Say</p>
+            </div>
+            <div class="testimonials-slider">
+                <div class="testimonial-card active">
+                    <div class="testimonial-rating">
+                        <span>★★★★★</span>
+                    </div>
+                    <p class="testimonial-text">"Excellent care and attention from the entire staff. Dr. Johnson was thorough and compassionate. Highly recommend MedCare Hospital!"</p>
+                    <div class="testimonial-author">
+                        <strong>John Smith</strong>
+                        <span>Cardiac Patient</span>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">
+                        <span>★★★★★</span>
+                    </div>
+                    <p class="testimonial-text">"The pediatric team took amazing care of my daughter. Professional, friendly, and made us feel comfortable throughout the treatment."</p>
+                    <div class="testimonial-author">
+                        <strong>Maria Garcia</strong>
+                        <span>Parent</span>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">
+                        <span>★★★★★</span>
+                    </div>
+                    <p class="testimonial-text">"Modern facilities, clean environment, and expert doctors. The emergency care saved my life. Forever grateful!"</p>
+                    <div class="testimonial-author">
+                        <strong>David Lee</strong>
+                        <span>Emergency Patient</span>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">
+                        <span>★★★★★</span>
+                    </div>
+                    <p class="testimonial-text">"Outstanding orthopedic care! Dr. Wilson explained everything clearly and the surgery was successful. Great follow-up care too."</p>
+                    <div class="testimonial-author">
+                        <strong>Susan Brown</strong>
+                        <span>Orthopedic Patient</span>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-controls" role="group" aria-label="Testimonial navigation">
+                <button class="testimonial-btn prev" id="prevTestimonial" aria-label="Previous testimonial" type="button">‹</button>
+                <div class="testimonial-dots" role="tablist" aria-label="Testimonial indicators">
+                    <button class="dot active" data-index="0" role="tab" aria-label="Testimonial 1" aria-selected="true" type="button"></button>
+                    <button class="dot" data-index="1" role="tab" aria-label="Testimonial 2" aria-selected="false" type="button"></button>
+                    <button class="dot" data-index="2" role="tab" aria-label="Testimonial 3" aria-selected="false" type="button"></button>
+                    <button class="dot" data-index="3" role="tab" aria-label="Testimonial 4" aria-selected="false" type="button"></button>
+                </div>
+                <button class="testimonial-btn next" id="nextTestimonial" aria-label="Next testimonial" type="button">›</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Health Packages Section -->
+    <section id="packages" class="packages">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Health Packages</h2>
+                <p class="section-subtitle">Preventive Healthcare Plans</p>
+            </div>
+            <div class="packages-grid">
+                <div class="package-card">
+                    <h3>Basic Health Checkup</h3>
+                    <div class="package-price">₹99</div>
+                    <ul class="package-features">
+                        <li>Complete Blood Count</li>
+                        <li>Blood Sugar & Cholesterol</li>
+                        <li>ECG</li>
+                        <li>General Physical Examination</li>
+                        <li>Doctor Consultation</li>
+                    </ul>
+                    <a href="#appointment" class="btn btn-outline">Book Now</a>
+                </div>
+                <div class="package-card featured">
+                    <div class="package-badge">Popular</div>
+                    <h3>Comprehensive Health Package</h3>
+                    <div class="package-price">₹299</div>
+                    <ul class="package-features">
+                        <li>Complete Blood Work</li>
+                        <li>X-Ray & Ultrasound</li>
+                        <li>ECG & Stress Test</li>
+                        <li>Cardiac Screening</li>
+                        <li>Full Body Checkup</li>
+                        <li>Specialist Consultation</li>
+                    </ul>
+                    <a href="#appointment" class="btn btn-primary">Book Now</a>
+                </div>
+                <div class="package-card">
+                    <h3>Corporate Health Plan</h3>
+                    <div class="package-price">Custom</div>
+                    <ul class="package-features">
+                        <li>Annual Health Checkups</li>
+                        <li>Vaccination Programs</li>
+                        <li>Health Seminars</li>
+                        <li>Employee Wellness Programs</li>
+                        <li>Bulk Discounts</li>
+                        <li>Dedicated Support</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-outline">Contact Us</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Contact Us</h2>
+                <p class="section-subtitle">Get in Touch</p>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div>
+                            <h3>Address</h3>
+                            <p>123 Medical Center Drive<br>Healthcare City, HC 12345<br>United States</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">📞</div>
+                        <div>
+                            <h3>Phone</h3>
+                            <p>Main: <a href="tel:+1234567890">+1 (234) 567-8900</a><br>Emergency: <a href="tel:+1234567891" class="emergency">+1 (234) 567-8901</a></p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">✉️</div>
+                        <div>
+                            <h3>Email</h3>
+                            <p><a href="mailto:info@medcarehospital.com">info@medcarehospital.com</a><br><a href="mailto:emergency@medcarehospital.com">emergency@medcarehospital.com</a></p>
+                        </div>
+                    </div>
+                    <div class="contact-item emergency-highlight">
+                        <div class="contact-icon">🚨</div>
+                        <div>
+                            <h3>24/7 Emergency</h3>
+                            <p>For life-threatening emergencies, call our emergency hotline immediately.</p>
+                            <a href="tel:+1234567891" class="btn btn-emergency">Call Emergency</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-map">
+                    <div class="map-placeholder">
+                        <p>📍 Map Location</p>
+                        <p class="map-note">123 Medical Center Drive, Healthcare City</p>
+                        <p class="map-note">(Google Maps integration can be added here)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <h3>MedCare</h3>
+                        <span>Hospital</span>
+                    </div>
+                    <p class="footer-tagline">Compassionate Care. Advanced Medicine.</p>
+                    <p>Your trusted healthcare partner for over 25 years, providing world-class medical services with a patient-first approach.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#doctors">Doctors</a></li>
+                        <li><a href="#appointment">Appointment</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="#services">General Medicine</a></li>
+                        <li><a href="#services">Cardiology</a></li>
+                        <li><a href="#services">Emergency Care</a></li>
+                        <li><a href="#services">Diagnostic Services</a></li>
+                        <li><a href="#packages">Health Packages</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Connect With Us</h4>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/share/17qqL7Tg7N/" aria-label="Facebook" class="social-icon">📘</a>
+                        <a href="#" aria-label="Twitter" class="social-icon">🐦</a>
+                        <a href="https://wa.me/9600850440 aria-label="WhatsApp" class="social-icon">📞</a>
+                        <a href="https://www.instagram.com/vattara_in?igsh=eDk1YnByOHhkODcy" aria-label="Instagram" class="social-icon">📷</a>
+                        <a href="#" aria-label="YouTube" class="social-icon">📺</a>
+                    </div>
+                    <div class="footer-contact">
+                        <p>📞 +91 96008 50440</p>
+                        <p>✉️ operations@vattara.com</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 MedCare Hospital. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+
+   <button class="chat-btn" onclick="toggleChat()" aria-label="Open live chat">💬</button>
+
+    <div id="chatBox" class="chat-box" style="display: none;">
+        <div class="chat-header">
+            <span>MedCare Chat Assistant</span>
+            <button onclick="toggleChat()" style="background:none;border:none;color:white;font-size:18px;cursor:pointer;">✕</button>
+        </div>
+        <div id="chatBody" class="chat-body">
+            <div class="bot">Hello! How can we help you today?</div>
+        </div>
+        <div class="chat-input">
+            <input type="text" id="userInput" placeholder="Type your message..." onkeypress="if(event.key==='Enter') sendMessage()">
+            <button onclick="sendMessage()">Send</button>
+        </div>
+    </div>
+
+    <script>
+    function toggleChat() {
+      const box = document.getElementById("chatBox");
+      box.style.display = box.style.display === "none" ? "block" : "none";
+    }
+    function sendMessage() {
+      const input = document.getElementById("userInput");
+      const chatBody = document.getElementById("chatBody");
+      const userText = input.value.trim();
+      if (userText === "") return;
+
+      chatBody.innerHTML += `<div class="user">${userText}</div>`;
+      input.value = "";
+
+      setTimeout(() => {
+        let reply = "Please contact our clinic for more details.";
+        if (userText.toLowerCase().includes("appointment")) {
+          reply = "You can book an appointment by calling 📞 +1 (234) 567-8900 or using the form above.";
+        }
+        else if (userText.toLowerCase().includes("time") || userText.toLowerCase().includes("hour")) {
+          reply = "Our hospital is open 24/7 for emergencies. OPD hours: 9 AM - 8 PM.";
+        }
+        else if (userText.toLowerCase().includes("doctor")) {
+          reply = "We have specialist doctors available. Please select your department when booking.";
+        }
+        chatBody.innerHTML += `<div class="bot">${reply}</div>`;
+        chatBody.scrollTop = chatBody.scrollHeight;
+      }, 800);
+    }
+    </script>
+</body>
+</html>
